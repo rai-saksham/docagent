@@ -1,5 +1,7 @@
 """The six agent tools. Every failure comes back as {"error": ...}."""
 
+import re
+
 from langchain_core.tools import tool
 from pydantic import BaseModel
 
@@ -51,7 +53,13 @@ def build_tools(store, llm, retrieve_fn=retrieve, web_fn=search_web):
                 ("human", context),
             ]
         )
-        return str(reply.text)[:2500]
+        allowed = {p["cite"] for p in passages}
+        text = re.sub(
+            r"\[[^\[\]]+?, p\.\s?\d+\]",
+            lambda m: m[0] if m[0] in allowed else "",
+            str(reply.text),
+        )
+        return text[:2500]
 
     def unknown(sources):
         have = store.documents()
