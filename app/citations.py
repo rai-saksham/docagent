@@ -9,6 +9,8 @@ PART = re.compile(r"\s*(.+?\.pdf)\s*,?\s*(?:pp?\.|pages?)\s*([\d\s,\-–]+)")
 
 def check_citations(text, allowed):
     def fix(match):
+        if not any(PART.match(part) for part in match[1].split(";")):
+            return match[0]
         kept = []
         for part in match[1].split(";"):
             found = PART.match(part)
