@@ -16,7 +16,9 @@ valid = 0
 for i in range(10):
     try:
         calls = llm.invoke(f"Use the calculator: {37 + i} * {91 + i}?").tool_calls
-        valid += bool(calls) and calls[0]["name"] == "calculator" and "expression" in calls[0]["args"]
+        valid += (
+            bool(calls) and calls[0]["name"] == "calculator" and "expression" in calls[0]["args"]
+        )
     except Exception as exc:
         print(exc)
     time.sleep(10)
