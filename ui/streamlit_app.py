@@ -37,7 +37,10 @@ def sample_store():
 
 
 def show_result(step):
-    result = step.get("result", {})
+    result = step.get("result")
+    if result is None:
+        st.text(step["output"])
+        return
     st.caption(" · ".join(f"{k}: {v}" for k, v in step["args"].items() if k != "sections"))
     if "error" in result:
         st.warning(result["error"])
