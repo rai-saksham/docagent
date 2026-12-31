@@ -146,3 +146,5 @@ python -m app.cli "Compare the best test accuracy in the VGG16 and Enhanced CNN 
 ## Licence
 
 MIT — see [`LICENSE`](LICENSE). Sample papers remain the work of their authors; references are in [`sample_docs/README.md`](sample_docs/README.md).
+
+Note: after the evaluation run, the UI was polished, calculator results rounded and a percentage-points instruction added to the prompt. The scores above were measured before these changes.

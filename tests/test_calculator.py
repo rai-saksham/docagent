@@ -11,3 +11,7 @@ def test_difference():
 def test_rejects_unsafe(bad):
     with pytest.raises(ValueError):
         calculate(bad)
+
+
+def test_no_float_noise():
+    assert calculate("100 - 98.18") == 1.82

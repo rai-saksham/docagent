@@ -44,4 +44,4 @@ def calculate(expression: str) -> float:
             return FUNCS[node.func.id](*args)
         raise ValueError("only numbers, + - * / // % ** and round/abs/min/max/sqrt/log")
 
-    return float(walk(ast.parse(expression, mode="eval").body))
+    return round(float(walk(ast.parse(expression, mode="eval").body)), 10)

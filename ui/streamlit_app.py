@@ -21,6 +21,7 @@ from app.service import add_pdf, load_samples  # noqa: E402
 from app.store import Store  # noqa: E402
 from app.tools import build_tools  # noqa: E402
 
+SAMPLES = Path(__file__).resolve().parent.parent / "sample_docs"
 EXAMPLES = [
     "Compare the best test accuracy in the VGG16 and Enhanced CNN studies and give the gap.",
     "What accuracy did XGBoost reach on NSCLC, and how far is that from VGG16's accuracy?",
@@ -35,6 +36,27 @@ def sample_store():
     return store
 
 
+def show_result(step):
+    result = step.get("result", {})
+    st.caption(" · ".join(f"{k}: {v}" for k, v in step["args"].items() if k != "sections"))
+    if "error" in result:
+        st.warning(result["error"])
+    elif step["tool"] == "calculator":
+        st.code(f"{step['args']['expression']} = {result['result']:,.10g}", language=None)
+    elif step["tool"] == "search_documents":
+        for hit in result["results"]:
+            st.markdown(f"**{hit['cite']}**")
+            st.text(" ".join(hit["text"].split())[:250] + "...")
+    elif step["tool"] == "web_search":
+        for row in result["results"]:
+            st.text(row["title"])
+            st.caption(row["url"])
+            st.text(" ".join(row["snippet"].split())[:250])
+    else:
+        for value in result.values():
+            st.markdown(value)
+
+
 def show(turn):
     st.chat_message("user").write(turn["question"])
     with st.chat_message("assistant"):
@@ -42,16 +64,21 @@ def show(turn):
         for i, step in enumerate(turn["trace"], 1):
             mark = "✅" if step["ok"] else "⚠️"
             with st.expander(f"{mark} Step {i}: {step['tool']} ({step['ms']} ms)"):
-                st.json(step["args"])
-                st.text(step["output"])
+                show_result(step)
         if turn["report"]:
             st.download_button(
                 "Download report", turn["report"], "report.md", key=f"report-{turn['id']}"
             )
-        st.caption(f"{turn['latency_ms']} ms")
+        st.caption(f"Total time: {turn['latency_ms'] / 1000:.1f} s")
 
 
 st.title("DocAgent")
+st.markdown(
+    "A **LangGraph research agent** that answers multi-step questions over PDFs and the web. "
+    "It searches documents and the web, calculates, summarises, compares and writes reports, "
+    "showing each step and citing its sources. Sample research papers are included, "
+    "so you can try it without uploading anything."
+)
 st.caption("Don't upload private files: text and search queries go to external services.")
 
 with st.sidebar:
@@ -68,6 +95,16 @@ with st.sidebar:
         except Exception as exc:
             st.error(str(exc))
 
+    uploaded = st.session_state.get("store")
+    if uploaded:
+        st.subheader("Your documents")
+        names = list(uploaded.documents())
+    else:
+        st.subheader("Sample documents ready")
+        names = sorted(p.name for p in SAMPLES.glob("*.pdf"))
+    for name in names:
+        st.caption(name)
+
 turns = st.session_state.setdefault("turns", [])
 citations = st.session_state.setdefault("citations", [])
 for turn in turns:
@@ -75,6 +112,7 @@ for turn in turns:
 
 question = st.chat_input("Give DocAgent a task")
 if not turns:
+    st.subheader("Try an example")
     for example in EXAMPLES:
         if st.button(example):
             question = example
