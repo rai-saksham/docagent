@@ -8,7 +8,7 @@ A research agent that answers multi-step questions over your PDFs *and* the web:
 
 > Please don't upload private or sensitive documents. Retrieved text and search queries are sent to external services. The demo runs on free tiers, so it may be slow to wake or hit a daily limit.
 
-<!--![DocAgent answering a multi-step question with a visible step trace](assets/demo.gif) -->
+[DocAgent answering a multi-step question with a visible step trace](assets/demo.gif)
 <!-- TODO: record a short GIF of the hero example below and save it as assets/demo.gif -->
 
 ## What it does
