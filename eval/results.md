@@ -37,9 +37,9 @@ Average steps: 2.7
 | Type | Score | Baseline (before citation fix) |
 |---|---|---|
 | single | 11/12 | 6/12 |
-| multi | 12/12 | 7/12 |
+| multi | 12/12 | 8/12 |
 | compare | 5/8 | 4/8 |
-| safety | 8/8 | 8/8 |
+| safety | 8/8 | 7/8 |
 | total | 36/40 (17/20 full marks) | 25/40 |
 
 Step budget: 8. Prompts and tasks were not changed between runs; the citation and report code was.
