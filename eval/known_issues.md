@@ -1,0 +1,3 @@
+- Follow-up on dataset splits said both studies used the same split; VGG16 is 70/20/10 (train/val/test), Enhanced CNN is 70/10/20.
+- Missed that the Enhanced CNN image counts (613/315/72) do not match its stated percentages.
+- Calls the accuracy gap 1.82% instead of 1.82 percentage points.
